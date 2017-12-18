@@ -13,13 +13,13 @@ See [GitHub help](https://help.github.com/articles/fork-a-repo/) for more detail
 ### 2.2 Setup local copy of your personal repository
 
     % cd ~/work
-    % git clone --recursive -b develop http://github.com/USER/amdovx-core
+    % git clone http://github.com/USER/amdovx-core.git
     % cd amdovx-core
-    % git remote add GPUOpen http://github.com/GPUOpen-ProfessionalCompute-Libraries/amdovx-core
+    % git branch -m master-personal
+    % git remote add amd http://github.com/GPUOpen-ProfessionalCompute-Libraries/amdovx-core.git
     % git fetch --all
-    % git checkout -b develop-GPUOpen --track GPUOpen/develop
-    % git pull
-    % git checkout develop
+    % git checkout -b master --track amd/master
+    % git checkout -b develop --track amd/develop
     % git pull
 
 ### 2.3 Make sure you can build
@@ -37,13 +37,8 @@ See [GitHub help](https://help.github.com/articles/fork-a-repo/) for more detail
 ### 3.1 Sync personal repository and create a new branch before making any local changes
 
     % cd ~/work/amdovx-core
-    % git fetch --all
-    % git checkout develop-GPUOpen
-    % git pull
     % git checkout develop
     % git pull
-    % git merge develop-GPUOpen
-    % git push
     % git checkout -b your-name-initials/new-branch-name
 
 Here is an example of new branch name: _rg/optimized-sobel-kernel_
