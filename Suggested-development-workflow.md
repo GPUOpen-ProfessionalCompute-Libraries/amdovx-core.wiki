@@ -10,9 +10,9 @@ See [GitHub help](https://help.github.com/articles/fork-a-repo/) for more detail
  * OpenCL SDK
  * OpenCV 3 SDK (optional)
 
-### 2.2 Setup local copy of your personal repository
+### 2.2 Setup local copy of your personal repository, if not already checkout using [amdovx-modules Wiki](https://github.com/GPUOpen-ProfessionalCompute-Libraries/amdovx-modules/wiki/Suggested-development-workflow)
 
-    % cd ~/work
+    % cd ~/work/amdovx-modules/deps
     % git clone http://github.com/USER/amdovx-core.git
     % cd amdovx-core
     % git branch -m master-personal
@@ -24,10 +24,10 @@ See [GitHub help](https://help.github.com/articles/fork-a-repo/) for more detail
 
 ### 2.3 Make sure you can build
 
-    % cd ~/work
+    % cd ~/work/amdovx-modules/deps
     % mkdir build
     % cd build
-    % cmake -DCMAKE_BUILD_TYPE=Release ../amdovx-core
+    % cmake -DCMAKE_BUILD_TYPE=Release ../amdovx-modules
     % make
     % ls -l bin
     ... all the binaries will be in ~/work/build/bin folder ...
@@ -36,7 +36,7 @@ See [GitHub help](https://help.github.com/articles/fork-a-repo/) for more detail
 
 ### 3.1 Sync personal repository and create a new branch before making any local changes
 
-    % cd ~/work/amdovx-core
+    % cd ~/work/amdovx-modules/deps/amdovx-core
     % git checkout develop
     % git pull
     % git checkout -b your-name-initials/new-branch-name
@@ -45,7 +45,7 @@ Here is an example of new branch name: _rg/optimized-sobel-kernel_
 
 ### 3.2 Make source code changes, build, and unit test
 
-    % cd ~/work/amdovx-core
+    % cd ~/work/amdovx-modules/deps/amdovx-core
     % ... edit source files ...
     % cd ~/work/build
     % make
@@ -53,7 +53,7 @@ Here is an example of new branch name: _rg/optimized-sobel-kernel_
 
 ### 3.3 Review your source code changes before commit
 
-    % cd ~/work/amdovx-core
+    % cd ~/work/amdovx-modules/deps/amdovx-core
     % git status
     ... review changes and make sure that only files that you intended to change are listed ...
     % git diff
@@ -73,6 +73,13 @@ Here is an example of new branch name: _rg/optimized-sobel-kernel_
  * type in the title and comment
  * scroll down and review all code change once more
  * scroll up and click _Create pull request_ button to submit the pull request
+ * once the pull request is accepted and merged, checkout develop branch and pull the latest changes
+```
+    % cd ~/work/amdovx-modules/deps/amdovx-core
+    % git checkout develop
+    % git pull
+```
+ * now you need to make sure `amdovx-modules` point to this change in `amdovx-core` latest commit, by following the instructions in **Step 3.3** and **Step 3.4** of `amdovx-modules` development workflow after verifying that all tests pass with current changes in `amdovx-core` and `amdovx-modules` repos.
 
 See [GitHub help](https://help.github.com/articles/about-pull-requests/) for more details.
 
